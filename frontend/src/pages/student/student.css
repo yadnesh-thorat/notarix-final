@@ -1,0 +1,60 @@
+.student-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f6f9;
+}
+
+/* ===== SIDEBAR ===== */
+.student-sidebar {
+  width: 240px;
+  background: linear-gradient(180deg, #0d6efd, #084298);
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.student-sidebar .logo {
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: bold;
+}
+
+.student-sidebar button {
+  background: none;
+  border: none;
+  color: #e0e7ff;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.student-sidebar button:hover,
+.student-sidebar button.active {
+  background: rgba(255,255,255,0.15);
+  color: white;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.logout-btn {
+  width: 100%;
+  background: #dc3545 !important;
+  color: white !important;
+}
+
+/* ===== MAIN ===== */
+.student-main {
+  flex: 1;
+  padding: 30px;
+}
+
+.page-title {
+  margin-bottom: 20px;
+  font-weight: bold;
+}
