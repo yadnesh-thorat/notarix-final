@@ -33,7 +33,7 @@ try {
   contract = new ethers.Contract(process.env.CONTRACT_ADDRESS, abi, wallet);
   console.log("✅ Blockchain connected");
 } catch (err) {
-  console.error("⚠️ Blockchain not connected. Running in API-only mode.");
+  console.error("⚠️ Blockchain not connected. Running in API-only mode. Error Details:", err.message);
 }
 
 module.exports = contract;
