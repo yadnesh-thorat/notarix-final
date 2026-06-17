@@ -36,38 +36,24 @@ export default function Register() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 font-main">
       <Navbar />
 
-      <div style={{
-        flex: 1,
-        display: 'flex',
-        justifyContent: 'center',
-        padding: '40px 20px'
-      }}>
-        <div className="glass animate-fade-in" style={{
-          width: '100%',
-          maxWidth: '500px',
-          padding: '40px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '24px',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
-          margin: 'auto'
-        }}>
-          <div style={{ textAlign: 'center' }}>
-            <div style={{ marginBottom: '16px', display: 'flex', justifyContent: 'center' }}>
-              <img src="/notarix.svg" alt="Notarix Logo" style={{ width: '64px', height: '64px', borderRadius: '16px', boxShadow: '0 10px 25px var(--primary-glow)' }} />
+      <div className="flex-1 flex justify-center items-center px-4 py-10">
+        <div className="w-full max-w-lg p-8 rounded-2xl bg-white/5 border border-white/10 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] backdrop-blur-md flex flex-col gap-6 animate-fade-in">
+          <div className="text-center">
+            <div className="mb-4 flex justify-center">
+              <img src="/notarix.svg" alt="Notarix Logo" className="w-16 h-16 rounded-xl shadow-[0_10px_25px_rgba(37,99,235,0.4)]" />
             </div>
-            <h1 className="gradient-text" style={{ fontSize: '32px', fontWeight: '700', marginBottom: '8px' }}>Join Notarix</h1>
-            <p style={{ color: 'var(--text-muted)' }}>Secure Document Verification Framework</p>
+            <h2 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-white to-blue-400 bg-clip-text text-transparent">Join Notarix</h2>
+            <p className="text-slate-400 text-sm mt-1">Secure Document Verification Framework</p>
           </div>
 
-          <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <form onSubmit={submit} className="flex flex-col gap-5">
             <div>
-              <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: 'var(--text-muted)' }}>Full Name</label>
+              <label className="block mb-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Full Name</label>
               <input
-                className="input-premium"
+                className="w-full px-4 py-3 bg-slate-900/60 border border-white/10 rounded-md text-white font-medium placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
                 placeholder="John Doe"
                 required
                 value={form.name}
@@ -76,10 +62,10 @@ export default function Register() {
             </div>
 
             <div>
-              <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: 'var(--text-muted)' }}>Email Address</label>
+              <label className="block mb-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Email Address</label>
               <input
                 type="email"
-                className="input-premium"
+                className="w-full px-4 py-3 bg-slate-900/60 border border-white/10 rounded-md text-white font-medium placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
                 placeholder="name@company.com"
                 required
                 value={form.email}
@@ -87,61 +73,46 @@ export default function Register() {
               />
             </div>
 
-            <div style={{ position: 'relative' }}>
-              <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: 'var(--text-muted)' }}>Password</label>
+            <div className="relative">
+              <label className="block mb-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Password</label>
               <input
                 type={showPassword ? "text" : "password"}
-                className="input-premium"
+                className="w-full pl-4 pr-12 py-3 bg-slate-900/60 border border-white/10 rounded-md text-white font-medium placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
                 placeholder="••••••••"
                 required
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
-                style={{ width: '100%', paddingRight: '40px' }}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                style={{
-                  position: 'absolute',
-                  right: '12px',
-                  top: '40px',
-                  background: 'none',
-                  border: 'none',
-                  cursor: 'pointer',
-                  fontSize: '18px',
-                  color: 'var(--text-muted)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: '0'
-                }}
+                className="absolute right-4 top-[38px] text-slate-400 hover:text-white transition-colors duration-300 focus:outline-none"
               >
                 {showPassword ? "👁️‍🗨️" : "👁️"}
               </button>
             </div>
 
             <div>
-              <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: 'var(--text-muted)' }}>Account Type</label>
+              <label className="block mb-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Account Type</label>
               <select
-                className="input-premium"
+                className="w-full px-4 py-3 bg-slate-900 border border-white/10 rounded-md text-white font-medium focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 cursor-pointer"
                 required
-                style={{ appearance: 'none' }}
                 value={form.role}
                 onChange={(e) => setForm({ ...form, role: e.target.value })}
               >
-                <option value="" style={{ background: '#0f172a' }}>Select Type</option>
-                <option value="student" style={{ background: '#0f172a' }}>🎓 Student</option>
-                <option value="admin" style={{ background: '#0f172a' }}>🛠️ Admin</option>
-                <option value="company" style={{ background: '#0f172a' }}>🏢 Company</option>
+                <option value="" className="bg-slate-950 text-slate-100">Select Type</option>
+                <option value="student" className="bg-slate-950 text-slate-100">🎓 Student</option>
+                <option value="admin" className="bg-slate-950 text-slate-100">🛠️ Admin</option>
+                <option value="company" className="bg-slate-950 text-slate-100">🏢 Company</option>
               </select>
             </div>
 
             {form.role === 'student' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', borderTop: '1px solid var(--border)', paddingTop: '16px', marginTop: '8px' }}>
+              <div className="flex flex-col gap-5 border-t border-white/10 pt-5 mt-2 animate-fade-in">
                 <div>
-                  <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: 'var(--text-muted)' }}>Institution Name</label>
+                  <label className="block mb-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Institution Name</label>
                   <input
-                    className="input-premium"
+                    className="w-full px-4 py-3 bg-slate-900/60 border border-white/10 rounded-md text-white font-medium placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
                     placeholder="e.g. Stanford University"
                     required
                     value={form.institution}
@@ -150,9 +121,9 @@ export default function Register() {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: 'var(--text-muted)' }}>Student ID</label>
+                  <label className="block mb-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Student ID</label>
                   <input
-                    className="input-premium"
+                    className="w-full px-4 py-3 bg-slate-900/60 border border-white/10 rounded-md text-white font-medium placeholder-slate-600 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
                     placeholder="e.g. STU-2026-X1Y2"
                     required
                     value={form.studentIdStr}
@@ -161,40 +132,38 @@ export default function Register() {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: 'var(--text-muted)' }}>Enrollment Status</label>
+                  <label className="block mb-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Enrollment Status</label>
                   <select
-                    className="input-premium"
+                    className="w-full px-4 py-3 bg-slate-900 border border-white/10 rounded-md text-white font-medium focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 cursor-pointer"
                     required
-                    style={{ appearance: 'none' }}
                     value={form.enrollment}
                     onChange={(e) => setForm({ ...form, enrollment: e.target.value })}
                   >
-                    <option value="" style={{ background: '#0f172a' }}>Select Status</option>
-                    <option value="Full-Time 🎓" style={{ background: '#0f172a' }}>Full-Time 🎓</option>
-                    <option value="Part-Time 📚" style={{ background: '#0f172a' }}>Part-Time 📚</option>
-                    <option value="Alumni 🌟" style={{ background: '#0f172a' }}>Alumni 🌟</option>
+                    <option value="" className="bg-slate-950 text-slate-100">Select Status</option>
+                    <option value="Full-Time 🎓" className="bg-slate-950 text-slate-100">Full-Time 🎓</option>
+                    <option value="Part-Time 📚" className="bg-slate-950 text-slate-100">Part-Time 📚</option>
+                    <option value="Alumni 🌟" className="bg-slate-950 text-slate-100">Alumni 🌟</option>
                   </select>
                 </div>
               </div>
             )}
 
-            <button type="submit" className="btn-premium" disabled={loading} style={{ marginTop: '10px' }}>
-              {loading ? "Creating Account..." : "Create Free Account"}
+            <button type="submit" className="w-full px-6 py-3.5 mt-2 rounded-md bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-semibold shadow-[0_4px_15px_rgba(37,99,235,0.4)] hover:shadow-[0_8px_25px_rgba(37,99,235,0.4)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none flex justify-center items-center gap-2" disabled={loading}>
+              {loading ? (
+                <>
+                  <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span> Creating Account...
+                </>
+              ) : "Create Free Account"}
             </button>
           </form>
 
-          <p style={{ textAlign: 'center', fontSize: '14px', color: 'var(--text-muted)' }}>
-            Already have an account? <Link to="/login" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: '600' }}>Log in here</Link>
+          <p className="text-center text-sm text-slate-400">
+            Already have an account? <Link to="/login" className="text-blue-400 hover:text-blue-300 transition-colors font-semibold no-underline ml-1">Log in here</Link>
           </p>
         </div>
       </div>
 
-      <footer style={{
-        padding: '30px',
-        textAlign: 'center',
-        color: 'var(--text-muted)',
-        fontSize: '14px'
-      }}>
+      <footer className="py-6 text-center text-slate-500 text-xs border-t border-white/5">
         © 2026 Notarix – A Digital Solution | Pune, Maharashtra, India
       </footer>
     </div>

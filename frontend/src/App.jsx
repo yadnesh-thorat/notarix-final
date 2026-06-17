@@ -1,4 +1,3 @@
-import { useLocation } from "react-router-dom";
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "./pages/Login";
@@ -9,38 +8,112 @@ import CompanyDashboard from "./pages/company/CompanyDashboard";
 import PublicVerify from "./pages/PublicVerify";
 import ThemeToggle from "./components/ThemeToggle";
 
-function App() {
-
-  const location = useLocation(); // 🔴 important
-
+// Helper component to guard authenticated routes
+function ProtectedRoute({ children, allowedRole }) {
   const token = localStorage.getItem("token");
   const role = localStorage.getItem("role");
 
+  const isTokenValid = token && token !== "undefined" && token !== "null";
+  const isRoleValid = role && ["student", "admin", "company"].includes(role);
+  const isAuthenticated = isTokenValid && isRoleValid;
+
+  console.log("ProtectedRoute check:", {
+    path: window.location.pathname,
+    isAuthenticated,
+    role,
+    allowedRole
+  });
+
+  if (!isAuthenticated) {
+    console.log("ProtectedRoute: Not authenticated, redirecting to /login");
+    return <Navigate to="/login" replace />;
+  }
+
+  if (allowedRole && role !== allowedRole) {
+    console.log(`ProtectedRoute: Role mismatch, redirecting to /${role}`);
+    return <Navigate to={`/${role}`} replace />;
+  }
+
+  console.log("ProtectedRoute: Access granted");
+  return children;
+}
+
+// Helper component to redirect authenticated users away from auth pages (login/register)
+function PublicRoute({ children }) {
+  const token = localStorage.getItem("token");
+  const role = localStorage.getItem("role");
+
+  const isTokenValid = token && token !== "undefined" && token !== "null";
+  const isRoleValid = role && ["student", "admin", "company"].includes(role);
+  const isAuthenticated = isTokenValid && isRoleValid;
+
+  console.log("PublicRoute check:", {
+    path: window.location.pathname,
+    isAuthenticated,
+    role
+  });
+
+  if (isAuthenticated) {
+    console.log(`PublicRoute: Already authenticated, redirecting to /${role}`);
+    return <Navigate to={`/${role}`} replace />;
+  }
+
+  return children;
+}
+
+function App() {
   return (
     <>
       <ThemeToggle />
       <Routes>
-        <Route path="/" element={<Navigate to="/login" />} />
+        <Route path="/" element={<Navigate to="/login" replace />} />
 
-        <Route path="/login" element={token ? <Navigate to={`/${role}`} /> : <Login />} />
-        <Route path="/register" element={token ? <Navigate to={`/${role}`} /> : <Register />} />
+        <Route
+          path="/login"
+          element={
+            <PublicRoute>
+              <Login />
+            </PublicRoute>
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <PublicRoute>
+              <Register />
+            </PublicRoute>
+          }
+        />
 
         <Route
           path="/student"
-          element={token && role === "student" ? <StudentDashboard /> : <Navigate to="/login" />}
+          element={
+            <ProtectedRoute allowedRole="student">
+              <StudentDashboard />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/admin"
-          element={token && role === "admin" ? <AdminDashboard /> : <Navigate to="/login" />}
+          element={
+            <ProtectedRoute allowedRole="admin">
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/company"
-          element={token && role === "company" ? <CompanyDashboard /> : <Navigate to="/login" />}
+          element={
+            <ProtectedRoute allowedRole="company">
+              <CompanyDashboard />
+            </ProtectedRoute>
+          }
         />
 
         <Route path="/verify/:vid" element={<PublicVerify />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </>
   );

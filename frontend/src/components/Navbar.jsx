@@ -5,56 +5,34 @@ export default function Navbar() {
     const token = localStorage.getItem("token");
     const role = localStorage.getItem("role");
 
+    const isTokenValid = token && token !== "undefined" && token !== "null";
+    const isRoleValid = role && ["student", "admin", "company"].includes(role);
+    const isAuthenticated = isTokenValid && isRoleValid;
+
     const logout = () => {
         localStorage.clear();
         navigate("/login");
     };
 
     return (
-        <nav className="glass" style={{
-            position: 'sticky',
-            top: 0,
-            zIndex: 1000,
-            padding: '16px 40px',
-            margin: '20px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center'
-        }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div style={{
-                    width: '40px',
-                    height: '40px',
-                    borderRadius: '10px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    boxShadow: '0 0 20px var(--primary-glow)',
-                    overflow: 'hidden'
-                }}>
-                    <img src="/notarix.svg" alt="Notarix Logo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <nav className="sticky top-0 z-50 flex items-center justify-between px-10 py-4 m-5 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 shadow-lg">
+            <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center shadow-[0_0_20px_rgba(37,99,235,0.4)] overflow-hidden">
+                    <img src="/notarix.svg" alt="Notarix Logo" className="w-full h-full object-cover" />
                 </div>
-                <span style={{ fontSize: '22px', fontWeight: '700', letterSpacing: '-0.5px' }}>Notarix</span>
+                <span className="text-2xl font-bold tracking-tight text-white">Notarix</span>
             </div>
 
-            <div style={{ display: 'flex', gap: '30px', alignItems: 'center' }}>
-                {!token ? (
+            <div className="flex items-center gap-7">
+                {!isAuthenticated ? (
                     <>
-                        <Link to="/login" style={{ color: 'var(--text-muted)', textDecoration: 'none', fontWeight: '500' }}>Login</Link>
-                        <Link to="/register" className="btn-premium">Get Started</Link>
+                        <Link to="/login" className="text-slate-400 hover:text-white transition-colors duration-300 font-medium no-underline">Login</Link>
+                        <Link to="/register" className="px-6 py-3 rounded-md bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-semibold shadow-[0_4px_15px_rgba(37,99,235,0.4)] hover:shadow-[0_8px_25px_rgba(37,99,235,0.4)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 text-center no-underline">Get Started</Link>
                     </>
                 ) : (
                     <>
-                        <span style={{ color: 'var(--text-muted)', fontSize: '14px' }}>Logged in as <b style={{ color: 'white' }}>{role}</b></span>
-                        <button onClick={logout} style={{
-                            background: 'transparent',
-                            border: '1px solid var(--danger)',
-                            color: 'var(--danger)',
-                            padding: '8px 16px',
-                            borderRadius: '8px',
-                            cursor: 'pointer',
-                            fontWeight: '500'
-                        }}>Logout</button>
+                        <span className="text-slate-400 text-sm">Logged in as <b className="text-white capitalize">{role}</b></span>
+                        <button onClick={logout} className="bg-transparent border border-red-500/30 hover:border-red-500 text-red-500 hover:bg-red-500/10 px-4 py-2 rounded-lg cursor-pointer font-medium transition-all duration-300">Logout</button>
                     </>
                 )}
             </div>

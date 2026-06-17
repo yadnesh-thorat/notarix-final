@@ -228,7 +228,7 @@ export default function CompanyDashboard() {
 
       <div className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-logo">
-          <img src="/notarix.svg" alt="Notarix Logo" style={{ width: '38px', height: '38px', borderRadius: '10px', boxShadow: '0 0 15px var(--primary-glow)' }} />
+          <img src="/notarix.svg" alt="Notarix Logo" style={{ width: '38px', height: '38px', borderRadius: '8px', boxShadow: '0 0 15px var(--primary-glow)' }} />
           <div>
             <div style={{ fontSize: '20px', fontWeight: '700' }}>Company</div>
             <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Background Checker</div>
@@ -296,7 +296,7 @@ export default function CompanyDashboard() {
             <h3 style={{ marginBottom: '16px' }}>Your Previous Announcements</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {notifications.map(notif => (
-                <div key={notif.id} className="glass" style={{ padding: '20px', borderRadius: '12px', borderLeft: '4px solid var(--primary)' }}>
+                <div key={notif.id} className="glass" style={{ padding: '20px', borderRadius: 'var(--radius)', borderLeft: '4px solid var(--primary)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                     <h4 style={{ fontSize: '18px', fontWeight: 'bold' }}>{notif.title}</h4>
                     <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{new Date(notif.createdAt).toLocaleDateString()}</span>
@@ -502,7 +502,7 @@ export default function CompanyDashboard() {
                 <h2 className="gradient-text" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '10px' }}><span>🤖</span> Smart Audit AI</h2>
                 <button className="btn-premium" style={{ background: 'var(--surface)', border: '1px solid var(--border)', color: 'var(--text-main)', padding: '6px 12px' }} onClick={() => setShowInsights(false)}>Close X</button>
               </div>
-              <div className="glass" style={{ background: 'var(--surface-hover)', padding: '24px', borderRadius: '16px', whiteSpace: 'pre-wrap', lineHeight: '1.7', fontSize: '15px' }}>
+              <div className="glass" style={{ background: 'var(--surface-hover)', padding: '24px', borderRadius: 'var(--radius)', whiteSpace: 'pre-wrap', lineHeight: '1.7', fontSize: '15px' }}>
                 {activeInsight}
               </div>
               <div style={{ marginTop: '20px', fontSize: '12px', color: 'var(--text-muted)', textAlign: 'center' }}>

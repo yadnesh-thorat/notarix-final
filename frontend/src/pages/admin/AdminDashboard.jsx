@@ -188,7 +188,7 @@ export default function AdminDashboard() {
       {/* ===== SIDEBAR ===== */}
       <div className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-logo">
-          <img src="/notarix.svg" alt="Notarix Logo" style={{ width: '38px', height: '38px', borderRadius: '10px', boxShadow: '0 0 15px var(--primary-glow)' }} />
+          <img src="/notarix.svg" alt="Notarix Logo" style={{ width: '38px', height: '38px', borderRadius: '8px', boxShadow: '0 0 15px var(--primary-glow)' }} />
           <div>
             <div style={{ fontSize: '20px', fontWeight: '700' }}>Admin</div>
             <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Authority</div>
@@ -358,7 +358,7 @@ export default function AdminDashboard() {
         {active === "companies" && (
           <div className="animate-fade-in" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
             {companies.map((c) => (
-              <div key={c.id} className="glass" style={{ padding: '24px', borderLeft: '4px solid var(--primary)', borderRadius: '12px' }}>
+              <div key={c.id} className="glass" style={{ padding: '24px', borderLeft: '4px solid var(--primary)', borderRadius: 'var(--radius)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '15px' }}>
                   <div>
                     <h3 style={{ margin: '0 0 5px 0', fontSize: '20px' }}>{c.name || "Corporate Account"}</h3>
@@ -397,7 +397,7 @@ export default function AdminDashboard() {
             <h2 className="gradient-text" style={{ marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
               <span>🤖</span> AI Smart Audit Insights
             </h2>
-            <div className="glass" style={{ background: 'var(--surface-hover)', padding: '24px', borderRadius: '16px', whiteSpace: 'pre-wrap', lineHeight: '1.7', fontSize: '15px' }}>
+            <div className="glass" style={{ background: 'var(--surface-hover)', padding: '24px', borderRadius: 'var(--radius)', whiteSpace: 'pre-wrap', lineHeight: '1.7', fontSize: '15px' }}>
               {activeInsight}
             </div>
             <div style={{ marginTop: '20px', fontSize: '12px', color: 'var(--text-muted)', textAlign: 'center' }}>

@@ -126,4 +126,46 @@ router.get("/notifications", auth, async (req, res) => {
   }
 });
 
+// @route GET /api/student/invites
+router.get("/invites", auth, async (req, res) => {
+  try {
+    if (req.user.role !== "student") return res.status(403).json({ error: "Only students allowed" });
+
+    const User = require("../models/User");
+    const user = await User.findByPk(req.user.id);
+    if (!user) return res.status(404).json({ error: "User not found" });
+
+    const StudentInvite = require("../models/StudentInvite");
+    const invites = await StudentInvite.findAll({
+      where: { studentEmail: user.email.toLowerCase() },
+      order: [['createdAt', 'DESC']]
+    });
+
+    const StudentDoc = require("../models/StudentDoc");
+    const decorated = [];
+    for (const invite of invites) {
+      const doc = await StudentDoc.findOne({
+        where: { student: user.id, docType: invite.docType }
+      });
+
+      const companyUser = await User.findByPk(invite.companyId);
+      const companyName = companyUser ? companyUser.name : "Corporate Authority";
+
+      decorated.push({
+        id: invite.id,
+        companyName,
+        docType: invite.docType,
+        department: invite.department,
+        status: doc ? doc.status : "Pending Upload",
+        createdAt: invite.createdAt
+      });
+    }
+
+    res.json(decorated);
+  } catch (err) {
+    console.error("STUDENT INVITES GET ERROR:", err);
+    res.status(500).json({ error: "Failed to fetch requests" });
+  }
+});
+
 module.exports = router;

@@ -156,7 +156,7 @@ router.post("/verify/:id", auth, async (req, res) => {
     const finalSim = Math.round(best);
 
     s.similarity = finalSim;
-    if (finalSim >= SIMILARITY_THRESHOLD) {
+    if (finalSim === 100) {
       s.status = "approved";
       if (!s.verificationId) {
         s.verificationId = "VR" + nanoid(10).toUpperCase();
@@ -189,6 +189,34 @@ router.post("/verify/:id", auth, async (req, res) => {
   } catch (err) {
     console.error("VERIFY ERROR:", err);
     res.status(500).json({ error: "Verification failed" });
+  }
+});
+
+/* =====================================================
+   ================= HR MANUAL OVERRIDE =================
+   ===================================================== */
+router.post("/manual-verify/:id", auth, async (req, res) => {
+  try {
+    if (!ensureCompany(req, res)) return;
+    const s = await StudentDoc.findByPk(req.params.id);
+    if (!s) return res.status(404).json({ error: "Student doc not found" });
+
+    s.status = "approved";
+    if (!s.verificationId) {
+      s.verificationId = "VR" + nanoid(10).toUpperCase();
+    }
+    s.rejectionReason = null;
+    await s.save();
+
+    res.json({
+      message: "Manually verified by HR override",
+      status: "approved",
+      similarity: s.similarity,
+      vid: s.verificationId
+    });
+  } catch (err) {
+    console.error("MANUAL VERIFY ERROR:", err);
+    res.status(500).json({ error: "Manual override failed" });
   }
 });
 
@@ -386,9 +414,9 @@ const Notification = require("../models/Notification");
 router.post("/notification", auth, async (req, res) => {
   try {
     if (!ensureCompany(req, res)) return;
-    const { title, message } = req.body;
+    const { title, message, companyName: bodyCompanyName } = req.body;
 
-    const companyName = "Corporate Authority";
+    const companyName = bodyCompanyName || req.user.name || "Corporate Authority";
 
     const newNotif = await Notification.create({
       title,
@@ -423,6 +451,103 @@ router.delete("/notification/:id", auth, async (req, res) => {
     res.json({ message: "Notification deleted" });
   } catch (err) {
     res.status(500).json({ error: "Delete failed" });
+  }
+});
+
+// ================= STUDENT INVITES / UPLOAD REQUESTS =================
+const StudentInvite = require("../models/StudentInvite");
+const User = require("../models/User");
+
+// @route POST /api/company/invites
+router.post("/invites", auth, async (req, res) => {
+  try {
+    if (!ensureCompany(req, res)) return;
+    const { studentName, studentEmail, department, docType } = req.body;
+
+    if (!studentName || !studentEmail || !department || !docType) {
+      return res.status(400).json({ error: "Please provide all required fields" });
+    }
+
+    const invite = await StudentInvite.create({
+      studentName: studentName.trim(),
+      studentEmail: studentEmail.trim().toLowerCase(),
+      department: department.trim(),
+      docType: docType.trim(),
+      companyId: req.user.id
+    });
+
+    res.json(invite);
+  } catch (err) {
+    console.error("INVITE POST ERROR:", err);
+    res.status(500).json({ error: "Failed to create request" });
+  }
+});
+
+// @route GET /api/company/invites
+router.get("/invites", auth, async (req, res) => {
+  try {
+    if (!ensureCompany(req, res)) return;
+
+    const invites = await StudentInvite.findAll({
+      where: { companyId: req.user.id },
+      order: [['createdAt', 'DESC']]
+    });
+
+    const decoratedInvites = [];
+
+    for (const invite of invites) {
+      const user = await User.findOne({ where: { email: invite.studentEmail } });
+
+      let registrationStatus = "Not Registered";
+      let uploadStatus = "Pending Upload";
+      let documentId = null;
+      let similarity = 0;
+
+      if (user) {
+        registrationStatus = "Registered";
+        const doc = await StudentDoc.findOne({
+          where: {
+            student: user.id,
+            docType: invite.docType
+          }
+        });
+
+        if (doc) {
+          uploadStatus = doc.status;
+          documentId = doc.id;
+          similarity = doc.similarity;
+        }
+      }
+
+      decoratedInvites.push({
+        id: invite.id,
+        studentName: invite.studentName,
+        studentEmail: invite.studentEmail,
+        department: invite.department,
+        docType: invite.docType,
+        createdAt: invite.createdAt,
+        registrationStatus,
+        uploadStatus,
+        documentId,
+        similarity
+      });
+    }
+
+    res.json(decoratedInvites);
+  } catch (err) {
+    console.error("INVITES GET ERROR:", err);
+    res.status(500).json({ error: "Failed to fetch requests" });
+  }
+});
+
+// @route DELETE /api/company/invites/:id
+router.delete("/invites/:id", auth, async (req, res) => {
+  try {
+    if (!ensureCompany(req, res)) return;
+    await StudentInvite.destroy({ where: { id: req.params.id, companyId: req.user.id } });
+    res.json({ message: "Request deleted successfully" });
+  } catch (err) {
+    res.status(500).json({ error: "Delete request failed" });
   }
 });
 

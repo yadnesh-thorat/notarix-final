@@ -30,7 +30,7 @@ router.get("/status/:vid", async (req, res) => {
             similarity: doc.similarity,
             verifiedDate: doc.updatedAt,
             blockchainTx: original ? original.blockchainTx : "On-chain record not found",
-            isAuthentic: doc.status === "approved" && doc.similarity >= 95
+            isAuthentic: doc.status === "approved" && doc.similarity === 100
         });
 
     } catch (err) {

@@ -15,27 +15,8 @@ export default function ThemeToggle() {
     return (
         <button
             onClick={toggleTheme}
-            style={{
-                position: 'fixed',
-                bottom: '24px',
-                right: '24px',
-                width: '56px',
-                height: '56px',
-                borderRadius: '50%',
-                background: 'var(--surface)',
-                border: '1px solid var(--border)',
-                color: 'var(--text-main)',
-                fontSize: '24px',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 4px 15px rgba(0,0,0,0.2)',
-                zIndex: 1200,
-                transition: 'var(--transition)'
-            }}
             title="Toggle Theme"
-            className="theme-toggle"
+            className="fixed bottom-6 right-6 w-14 h-14 rounded-xl bg-white/5 border border-white/10 text-white text-2xl flex items-center justify-center cursor-pointer shadow-lg hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 z-[1200] backdrop-blur-md hover:bg-white/10"
         >
             {theme === 'dark' ? '☀️' : '🌙'}
         </button>
